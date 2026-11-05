@@ -1,30 +1,38 @@
-import { StyleSheet, Text, View } from 'react-native';
+import { FlatList, StyleSheet, View } from 'react-native';
 
-import { comments, games, posts, teams, users } from '../data';
+import { posts } from '../data';
 
-export default function Index() {
-	return (
-		<View style={styles.container}>
-			<Text style={styles.title}>Sports Demo</Text>
-			<Text>
-				{users.length} users · {teams.length} teams · {games.length} games
-			</Text>
-			<Text>
-				{posts.length} posts · {comments.length} comments
-			</Text>
-		</View>
-	);
+import { PostCard } from '../components/PostCard';
+
+export default function Leaderboard() {
+    const postList = [...posts].sort((a, b) => new Date(b.createdAt).getTime() - new Date(a.createdAt).getTime());
+    return (
+        <View style={styles.container}>
+            <FlatList
+                data={postList}
+                keyExtractor={(post) => post.id}
+                renderItem={({ item: post }) => (
+                    <View style={styles.row}>
+						<PostCard post={post} />
+					</View>
+                )}
+            />
+        </View>
+    );
 }
 
 const styles = StyleSheet.create({
-	container: {
-		flex: 1,
-		alignItems: 'center',
-		justifyContent: 'center',
-		gap: 6,
-	},
-	title: {
-		fontSize: 24,
-		fontWeight: '700',
-	},
+    container: {
+        flex: 1,
+        paddingTop: 20,
+        paddingHorizontal: 16,
+    },
+    title: {
+        fontSize: 24,
+        fontWeight: '700',
+        marginBottom: 12,
+    },
+    row: {
+        paddingVertical: 8,
+    },
 });

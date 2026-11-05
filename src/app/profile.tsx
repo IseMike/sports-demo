@@ -12,8 +12,9 @@ const styles = StyleSheet.create({
     container: {
         flex: 1,
         alignItems: 'center',
-        justifyContent: 'center',
+        justifyContent: 'flex-start',
         gap: 6,
+        marginTop: 20,
     },
     title: {
         fontSize: 24,
