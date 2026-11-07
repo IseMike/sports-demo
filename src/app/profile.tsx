@@ -1,23 +1,34 @@
-import { Button, StyleSheet, View } from 'react-native';
+import { StyleSheet, Text, View } from 'react-native';
 
-export default function Index() {
+import { ThemeToggle } from '../components/ThemeToggle';
+import type { Palette } from '../theme/palettes';
+import { useThemedStyles } from '../theme/useTheme';
+
+export default function Profile() {
+    const { styles } = useThemedStyles(createStyles);
     return (
         <View style={styles.container}>
-            <Button title="Go to Profile" />
+            <Text style={styles.title}>Appearance</Text>
+            <Text style={styles.caption}>Choose how the app looks.</Text>
+            <ThemeToggle />
         </View>
     );
 }
 
-const styles = StyleSheet.create({
-    container: {
-        flex: 1,
-        alignItems: 'center',
-        justifyContent: 'flex-start',
-        gap: 6,
-        marginTop: 20,
-    },
-    title: {
-        fontSize: 24,
-        fontWeight: '700',
-    },
-});
+const createStyles = (colors: Palette) =>
+    StyleSheet.create({
+        container: {
+            flex: 1,
+            padding: 20,
+            gap: 12,
+        },
+        title: {
+            fontSize: 24,
+            fontWeight: '700',
+            color: colors.text,
+        },
+        caption: {
+            fontSize: 14,
+            color: colors.textMuted,
+        },
+    });

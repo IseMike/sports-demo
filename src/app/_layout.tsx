@@ -1,46 +1,96 @@
 import FontAwesome from '@expo/vector-icons/FontAwesome';
 import Ionicons from '@expo/vector-icons/Ionicons';
 import MaterialCommunityIcons from '@expo/vector-icons/MaterialCommunityIcons';
-import { Tabs } from 'expo-router';
+// Expo Router bundles its own React Navigation, so the theme pieces must come
+// from 'expo-router' (not '@react-navigation/native') or the theme is ignored.
+import { DarkTheme, DefaultTheme, Tabs, ThemeProvider } from 'expo-router';
+import * as SplashScreen from 'expo-splash-screen';
+import { StatusBar } from 'expo-status-bar';
+import { useEffect } from 'react';
+
+import { useThemeStore } from '../store/useThemeStore';
+import { useTheme } from '../theme/useTheme';
+
+// Keep the splash screen up until the saved theme is loaded, so the app
+// never flashes the wrong mode on startup.
+SplashScreen.preventAutoHideAsync().catch(() => {});
 
 export default function TabLayout() {
+  const { colors, isDark } = useTheme();
+  const hydrated = useThemeStore((s) => s.hydrated);
+
+  useEffect(() => {
+    if (hydrated) {
+      SplashScreen.hideAsync().catch(() => {});
+    }
+  }, [hydrated]);
+
+  if (!hydrated) {
+    return null;
+  }
+
+  // Feed our palette to React Navigation so headers, tab bar and
+  // screen backgrounds all follow it.
+  const base = isDark ? DarkTheme : DefaultTheme;
+  const navTheme = {
+    ...base,
+    colors: {
+      ...base.colors,
+      primary: colors.primary,
+      background: colors.background,
+      card: colors.surface,
+      text: colors.text,
+      border: colors.border,
+      notification: colors.accent,
+    },
+  };
+
   return (
-    <Tabs screenOptions={{ tabBarActiveTintColor: 'blue' }}>
-      <Tabs.Screen
-        name="index"
-        options={{
-          title: 'Home',
-          tabBarIcon: ({ color }) => <FontAwesome size={28} name="home" color={color} />,
+    <ThemeProvider value={navTheme}>
+      <StatusBar style="auto" />
+      <Tabs
+        screenOptions={{
+          tabBarActiveTintColor: colors.primary,
+          tabBarInactiveTintColor: colors.textMuted,
+          headerTitleStyle: { fontWeight: '700' },
         }}
-      />
-      <Tabs.Screen
-        name="scores"
-        options={{
-          title: 'scores',
-          tabBarIcon: ({ color }) => <MaterialCommunityIcons size={28} name="scoreboard-outline" color={color} />,
-        }}
-      />
-      <Tabs.Screen
-        name="picks"
-        options={{
-          title: 'picks',
-          tabBarIcon: ({ color }) => <FontAwesome size={28} name="money" color={color} />,
-        }}
-      />
-      <Tabs.Screen
-        name="leaderboard"
-        options={{
-          title: 'leaderboard',
-          tabBarIcon: ({ color }) => <Ionicons size={28} name="podium-outline" color={color} />,
-        }}
-      />
-      <Tabs.Screen
-        name="profile"
-        options={{
-          title: 'profile',
-          tabBarIcon: ({ color }) => <Ionicons size={28} name="person-outline" color={color} />,
-        }}
-      />
-    </Tabs>
+      >
+        <Tabs.Screen
+          name="index"
+          options={{
+            title: 'Home',
+            tabBarIcon: ({ color }) => <FontAwesome size={28} name="home" color={color} />,
+          }}
+        />
+        <Tabs.Screen
+          name="scores"
+          options={{
+            title: 'Scores',
+            tabBarIcon: ({ color }) => <MaterialCommunityIcons size={28} name="scoreboard-outline" color={color} />,
+          }}
+        />
+        <Tabs.Screen
+          name="picks"
+          options={{
+            title: 'Picks',
+            tabBarIcon: ({ color }) => <FontAwesome size={28} name="money" color={color} />,
+          }}
+        />
+        <Tabs.Screen
+          name="leaderboard"
+          options={{
+            title: 'Leaderboard',
+            tabBarIcon: ({ color }) => <Ionicons size={28} name="podium-outline" color={color} />,
+          }}
+        />
+        <Tabs.Screen
+          name="profile"
+          options={{
+            title: 'Profile',
+            tabBarIcon: ({ color }) => <Ionicons size={28} name="person-outline" color={color} />,
+          }}
+        />
+      </Tabs>
+    </ThemeProvider>
   );
 }

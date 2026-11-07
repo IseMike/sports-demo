@@ -1,6 +1,7 @@
 import { StyleSheet, Text, View } from 'react-native';
 import type { Game } from '../data';
 import { getTeam } from '../data';
+import { useTheme } from '../theme/useTheme';
 
 const FALLBACK_COLOR = '#cccccc';
 const SKEW = '-15deg';  
@@ -39,6 +40,7 @@ const colorDistance = (a: string, b: string): number => {
 };
 
 const GameCard = ({ gameVersus }: { gameVersus: Game }) => {
+    const { colors, isDark } = useTheme();
     const homeTeam = getTeam(gameVersus.homeTeamId);
     const awayTeam = getTeam(gameVersus.awayTeamId);
 
@@ -57,7 +59,17 @@ const GameCard = ({ gameVersus }: { gameVersus: Game }) => {
     const awayText = getTextColor(awayColor);
 
     return (
-        <View style={styles.shadow}>
+        <View
+            style={[
+                styles.shadow,
+                {
+                    backgroundColor: colors.surface,
+                    shadowColor: colors.shadow,
+                    shadowOpacity: isDark ? 0 : 0.25,
+                    elevation: isDark ? 0 : 5,
+                },
+            ]}
+        >
             <View style={[styles.card, { backgroundColor: homeColor }]}>
                 <View style={[styles.awayPanel, { backgroundColor: awayColor }]} />
 
