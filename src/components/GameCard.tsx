@@ -1,6 +1,6 @@
 import { StyleSheet, Text, View } from 'react-native';
 import type { Game } from '../data';
-import { getTeam } from '../data';
+import { useTeam } from '../hooks/useTeam';
 import { useTheme } from '../theme/useTheme';
 
 const FALLBACK_COLOR = '#cccccc';
@@ -41,8 +41,8 @@ const colorDistance = (a: string, b: string): number => {
 
 const GameCard = ({ gameVersus }: { gameVersus: Game }) => {
     const { colors, isDark } = useTheme();
-    const homeTeam = getTeam(gameVersus.homeTeamId);
-    const awayTeam = getTeam(gameVersus.awayTeamId);
+    const { data: homeTeam } = useTeam(gameVersus.homeTeamId);
+    const { data: awayTeam } = useTeam(gameVersus.awayTeamId);
 
     const homeColor = homeTeam?.primaryColor ?? FALLBACK_COLOR;
     let awayColor = awayTeam?.primaryColor ?? FALLBACK_COLOR;

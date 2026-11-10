@@ -1,53 +1,107 @@
+import Ionicons from '@expo/vector-icons/Ionicons';
 import SimpleLineIcons from '@expo/vector-icons/SimpleLineIcons';
 import { useState } from 'react';
-import { Modal, Pressable, StyleSheet, Text, View } from 'react-native';
+import {
+    KeyboardAvoidingView,
+    Modal,
+    Pressable,
+    Share,
+    StyleSheet,
+    Text,
+    View,
+} from 'react-native';
 import type { Post } from '../data';
-import { games, users } from '../data';
+import { useGame } from '../hooks/useGame';
+import { useLikedPosts, useToggleLike } from '../hooks/useLikes';
+import { useRequireAuth } from '../hooks/useRequireAuth';
+import { useUser } from '../hooks/useUser';
 import type { Palette } from '../theme/palettes';
 import { useThemedStyles } from '../theme/useTheme';
+import { Avatar } from './Avatar';
 import { CommentModal } from './CommentModal';
 import { GameCard } from './GameCard';
 
-const PostCard = ({ post }: { post: Post }) =>{
+const PostCard = ({ post }: { post: Post }) => {
     const { styles, colors } = useThemedStyles(createStyles);
-    const userName = [...users].find((user) => user.id === post.authorId)?.displayName ?? 'Unknown User';
-    const gameVersus = [...games].find((g) => g.id === post.gameId);
+    const { data: author } = useUser(post.authorId);
+    const { data: gameVersus } = useGame(post.gameId);
+    const { data: likedIds } = useLikedPosts();
+    const toggleLike = useToggleLike();
+    const requireAuth = useRequireAuth();
     const [modalVisible, setModalVisible] = useState(false);
+
+    const userName = author?.displayName ?? 'Unknown User';
+    const liked = likedIds?.includes(post.id) ?? false;
+    const closeModal = () => setModalVisible(false);
 
     return (
         <View style={styles.card}>
-            <Text style={styles.title}>{userName}</Text>
+            <View style={styles.header}>
+                {author && <Avatar name={author.displayName} color={author.avatarColor} size={36} />}
+                <Text style={styles.title}>{userName}</Text>
+            </View>
             <Text style={styles.content}>{post.body}</Text>
             {gameVersus && (
                 <GameCard gameVersus={gameVersus} />
             )}
-            {post.commentCount > 0 && (
-                <Modal
-                    animationType="slide"
-                    transparent={true}
-                    statusBarTranslucent
-                    visible={modalVisible}
-                    onRequestClose={() => setModalVisible(false)}
+
+            {/* Anyone can open the comments to read; CommentModal decides who can write */}
+            <Modal
+                animationType="slide"
+                transparent={true}
+                statusBarTranslucent
+                visible={modalVisible}
+                onRequestClose={closeModal}
+            >
+                <KeyboardAvoidingView
+                    style={styles.overlay}
+                    // 'padding' on both platforms: Android's own resize doesn't apply
+                    // inside a Modal, so the sheet would stay put under the keyboard.
+                    behavior="padding"
                 >
-                    <View style={styles.overlay}>
-                        {/* Tapping the dark area closes the modal */}
-                        <Pressable style={StyleSheet.absoluteFill} onPress={() => setModalVisible(false)} />
-                        <View style={styles.sheet}>
-                            <CommentModal post={post} />
-                        </View>
+                    {/* Tapping the dark area closes the modal */}
+                    <Pressable style={StyleSheet.absoluteFill} onPress={closeModal} />
+                    <View style={styles.sheet}>
+                        <CommentModal post={post} onClose={closeModal} />
                     </View>
-                </Modal>
-            )}
+                </KeyboardAvoidingView>
+            </Modal>
+
             <View style={styles.bar}>
-                <View style={styles.barItem}>
-                    <SimpleLineIcons name="like" size={24} color={colors.textMuted} />
-                    <Text style={styles.count}>{post.likes}</Text>
-                </View>
-                <View style={styles.barItem} onTouchStart={() => setModalVisible(true)}>
+                {/* Liking needs an account: guests get the sign-in prompt instead */}
+                <Pressable
+                    style={styles.barItem}
+                    hitSlop={8}
+                    onPress={() => requireAuth(() => toggleLike.mutate(post.id))}
+                    accessibilityRole="button"
+                    accessibilityLabel={liked ? 'Unlike' : 'Like'}
+                >
+                    {/* SimpleLineIcons has no filled thumb, so the like uses Ionicons' filled/outline pair */}
+                    <Ionicons
+                        name={liked ? 'thumbs-up' : 'thumbs-up-outline'}
+                        size={24}
+                        color={liked ? colors.primary : colors.textMuted}
+                    />
+                    <Text style={[styles.count, liked && styles.countLiked]}>{post.likes}</Text>
+                </Pressable>
+                <Pressable
+                    style={styles.barItem}
+                    hitSlop={8}
+                    onPress={() => setModalVisible(true)}
+                    accessibilityRole="button"
+                    accessibilityLabel="Comments"
+                >
                     <SimpleLineIcons name="speech" size={24} color={colors.textMuted} />
                     <Text style={styles.count}>{post.commentCount}</Text>
-                </View>
-                <SimpleLineIcons name="share" size={24} color={colors.textMuted} />
+                </Pressable>
+                <Pressable
+                    hitSlop={8}
+                    onPress={() => Share.share({ message: `${userName}: ${post.body}` }).catch(() => {})}
+                    accessibilityRole="button"
+                    accessibilityLabel="Share"
+                >
+                    <SimpleLineIcons name="share" size={24} color={colors.textMuted} />
+                </Pressable>
             </View>
         </View>
     );
@@ -72,13 +126,18 @@ const createStyles = (colors: Palette, isDark: boolean) =>
             shadowRadius: 8,
             shadowOffset: { width: 0, height: 3 },
         },
-        title: {
-            fontSize: 18,
-            fontWeight: 'bold',
+        header: {
+            flexDirection: 'row',
+            alignItems: 'center',
+            gap: 10,
             marginBottom: 5,
             borderBottomWidth: 1,
             borderBottomColor: colors.border,
-            paddingBottom: 5,
+            paddingBottom: 8,
+        },
+        title: {
+            fontSize: 18,
+            fontWeight: 'bold',
             color: colors.text,
         },
         content: {
@@ -104,6 +163,10 @@ const createStyles = (colors: Palette, isDark: boolean) =>
         count: {
             color: colors.textMuted,
         },
+        countLiked: {
+            color: colors.primary,
+            fontWeight: '600',
+        },
         overlay: {
             flex: 1,
             justifyContent: 'center',
@@ -112,7 +175,7 @@ const createStyles = (colors: Palette, isDark: boolean) =>
         },
         sheet: {
             width: '90%',
-            maxHeight: '70%',
+            maxHeight: '80%',
             backgroundColor: colors.surface,
             borderRadius: 16,
             overflow: 'hidden',
