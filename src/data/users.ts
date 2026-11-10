@@ -23,7 +23,7 @@ export const users: User[] = [
       "picksMade": 266,
       "picksCorrect": 184,
       "currentStreak": 10,
-      "bestStreak": 6,
+      "bestStreak": 10,
       "points": 2208
     }
   },
@@ -183,7 +183,7 @@ export const users: User[] = [
       "picksMade": 70,
       "picksCorrect": 28,
       "currentStreak": 6,
-      "bestStreak": 4,
+      "bestStreak": 6,
       "points": 308
     }
   },
@@ -264,7 +264,7 @@ export const users: User[] = [
       "picksMade": 167,
       "picksCorrect": 71,
       "currentStreak": 7,
-      "bestStreak": 3,
+      "bestStreak": 7,
       "points": 568
     }
   },
@@ -347,7 +347,7 @@ export const users: User[] = [
       "picksMade": 259,
       "picksCorrect": 152,
       "currentStreak": 11,
-      "bestStreak": 7,
+      "bestStreak": 11,
       "points": 2128
     }
   },
@@ -403,7 +403,7 @@ export const users: User[] = [
       "picksMade": 264,
       "picksCorrect": 185,
       "currentStreak": 7,
-      "bestStreak": 3,
+      "bestStreak": 7,
       "points": 1665
     }
   },
@@ -530,7 +530,7 @@ export const users: User[] = [
       "picksMade": 156,
       "picksCorrect": 87,
       "currentStreak": 10,
-      "bestStreak": 5,
+      "bestStreak": 10,
       "points": 870
     }
   },
@@ -580,7 +580,7 @@ export const users: User[] = [
       "picksMade": 136,
       "picksCorrect": 89,
       "currentStreak": 14,
-      "bestStreak": 12,
+      "bestStreak": 14,
       "points": 1335
     }
   },
@@ -609,7 +609,7 @@ export const users: User[] = [
       "picksMade": 306,
       "picksCorrect": 111,
       "currentStreak": 9,
-      "bestStreak": 3,
+      "bestStreak": 9,
       "points": 1332
     }
   },
@@ -692,7 +692,7 @@ export const users: User[] = [
       "picksMade": 147,
       "picksCorrect": 75,
       "currentStreak": 11,
-      "bestStreak": 8,
+      "bestStreak": 11,
       "points": 900
     }
   },
@@ -746,7 +746,7 @@ export const users: User[] = [
       "picksMade": 259,
       "picksCorrect": 116,
       "currentStreak": 13,
-      "bestStreak": 7,
+      "bestStreak": 13,
       "points": 1740
     }
   },
@@ -802,7 +802,7 @@ export const users: User[] = [
       "picksMade": 7,
       "picksCorrect": 4,
       "currentStreak": 10,
-      "bestStreak": 5,
+      "bestStreak": 10,
       "points": 52
     }
   },
@@ -908,7 +908,7 @@ export const users: User[] = [
       "picksMade": 54,
       "picksCorrect": 23,
       "currentStreak": 4,
-      "bestStreak": 3,
+      "bestStreak": 4,
       "points": 184
     }
   },
@@ -1201,7 +1201,7 @@ export const users: User[] = [
       "picksMade": 305,
       "picksCorrect": 166,
       "currentStreak": 11,
-      "bestStreak": 9,
+      "bestStreak": 11,
       "points": 2324
     }
   },
@@ -1508,7 +1508,7 @@ export const users: User[] = [
       "picksMade": 230,
       "picksCorrect": 157,
       "currentStreak": 7,
-      "bestStreak": 6,
+      "bestStreak": 7,
       "points": 2041
     }
   },
@@ -1691,7 +1691,7 @@ export const users: User[] = [
       "picksMade": 113,
       "picksCorrect": 73,
       "currentStreak": 6,
-      "bestStreak": 5,
+      "bestStreak": 6,
       "points": 949
     }
   },
@@ -1716,7 +1716,7 @@ export const users: User[] = [
       "picksMade": 70,
       "picksCorrect": 25,
       "currentStreak": 14,
-      "bestStreak": 5,
+      "bestStreak": 14,
       "points": 200
     }
   },
@@ -1934,7 +1934,7 @@ export const users: User[] = [
       "picksMade": 196,
       "picksCorrect": 137,
       "currentStreak": 9,
-      "bestStreak": 7,
+      "bestStreak": 9,
       "points": 1781
     }
   },
@@ -2038,7 +2038,7 @@ export const users: User[] = [
       "picksMade": 162,
       "picksCorrect": 95,
       "currentStreak": 12,
-      "bestStreak": 7,
+      "bestStreak": 12,
       "points": 1330
     }
   },
@@ -2316,7 +2316,7 @@ export const users: User[] = [
       "picksMade": 97,
       "picksCorrect": 34,
       "currentStreak": 13,
-      "bestStreak": 4,
+      "bestStreak": 13,
       "points": 340
     }
   },
@@ -2372,7 +2372,7 @@ export const users: User[] = [
       "picksMade": 62,
       "picksCorrect": 34,
       "currentStreak": 11,
-      "bestStreak": 5,
+      "bestStreak": 11,
       "points": 442
     }
   },
@@ -3483,7 +3483,7 @@ export const users: User[] = [
       "picksMade": 279,
       "picksCorrect": 120,
       "currentStreak": 13,
-      "bestStreak": 5,
+      "bestStreak": 13,
       "points": 1800
     }
   },
@@ -3649,7 +3649,7 @@ export const users: User[] = [
       "picksMade": 39,
       "picksCorrect": 15,
       "currentStreak": 11,
-      "bestStreak": 7,
+      "bestStreak": 11,
       "points": 225
     }
   },
@@ -3736,7 +3736,7 @@ export const users: User[] = [
       "picksMade": 382,
       "picksCorrect": 189,
       "currentStreak": 8,
-      "bestStreak": 3,
+      "bestStreak": 8,
       "points": 2457
     }
   },
@@ -4039,7 +4039,7 @@ export const users: User[] = [
       "picksMade": 360,
       "picksCorrect": 218,
       "currentStreak": 8,
-      "bestStreak": 4,
+      "bestStreak": 8,
       "points": 2616
     }
   },
@@ -4226,7 +4226,7 @@ export const users: User[] = [
       "picksMade": 28,
       "picksCorrect": 12,
       "currentStreak": 12,
-      "bestStreak": 7,
+      "bestStreak": 12,
       "points": 156
     }
   },
@@ -4251,7 +4251,7 @@ export const users: User[] = [
       "picksMade": 300,
       "picksCorrect": 183,
       "currentStreak": 9,
-      "bestStreak": 6,
+      "bestStreak": 9,
       "points": 2379
     }
   },
