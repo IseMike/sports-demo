@@ -101,8 +101,6 @@ npx tsc --noEmit   # typecheck
 npx expo lint      # lint
 ```
 
-The type check currently reports five `ColorValue` errors in the tab icon props in `_layout.tsx`. They predate the recent work and don't affect the app.
-
 ## Mock data
 
 About 160 users, plus teams, games, posts and comments across eight sports, generated from a seeded script so the data is the same every run. Games come in three states (final, live, scheduled), which is why the Scores tab filters for final games with scores. Data resets on app restart, because likes and comments live in memory.
