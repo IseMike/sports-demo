@@ -1,8 +1,11 @@
 import {
   type AnalyticsRange,
+  fetchAudienceBreakdown,
   fetchCreatorOverview,
   fetchCreatorTimeseries,
 } from "@/api/analytics";
+import { AudienceDonut } from "@/components/AudienceDonut";
+import { ChartCard } from "@/components/ChartCard";
 import { SegmentedControl } from "@/components/SegmentedControl";
 import { StatTile } from "@/components/StatTile";
 import { useAuthStore } from "@/store/useAuthStore";
@@ -60,6 +63,13 @@ export default function Stats() {
     enabled: !!userId,
   });
 
+  const audience = useQuery({
+    queryKey: ["analytics", userId, "audience", range],
+    queryFn: () => fetchAudienceBreakdown(userId!, range),
+    enabled: !!userId,
+    placeholderData: keepPreviousData,
+  });
+
   if (overview.isPending || timeseries.isPending) {
     return <ActivityIndicator />;
   }
@@ -89,6 +99,9 @@ export default function Stats() {
           chartData={points.map((p) => ({ value: p[chartField] }))}
         />
       ))}
+      <ChartCard title="Audience">
+        {audience.data && <AudienceDonut data={audience.data} />}
+      </ChartCard>
     </ScrollView>
   );
 }
