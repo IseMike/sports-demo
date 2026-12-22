@@ -5,6 +5,7 @@ import { Pressable, StyleSheet, Text, View } from 'react-native';
 import type { ThemeMode } from '../store/useThemeStore';
 import type { Palette } from '../theme/palettes';
 import { useTheme, useThemedStyles } from '../theme/useTheme';
+import { radius, spacing, typography, weights } from '@/theme/token';
 
 const OPTIONS: {
     mode: ThemeMode;
@@ -52,26 +53,26 @@ const createStyles = (colors: Palette) =>
         track: {
             flexDirection: 'row',
             backgroundColor: colors.surfaceAlt,
-            borderRadius: 12,
+            borderRadius: radius.md,
             borderWidth: 1,
             borderColor: colors.border,
-            padding: 4,
+            padding: spacing.xs,
         },
         segment: {
             flex: 1,
             flexDirection: 'row',
             alignItems: 'center',
             justifyContent: 'center',
-            gap: 6,
-            paddingVertical: 10,
-            borderRadius: 9,
+            gap: spacing.sm,
+            paddingVertical: spacing.md,
+            borderRadius: radius.sm,
         },
         segmentActive: {
             backgroundColor: colors.primary,
         },
         label: {
-            fontSize: 14,
-            fontWeight: '600',
+            ...typography.bodySmall,
+            fontWeight: weights.semibold,
             color: colors.textMuted,
         },
         labelActive: {

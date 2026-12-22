@@ -5,6 +5,7 @@ import { Modal, Pressable, StyleSheet, Text, View } from 'react-native';
 import { useSignInPromptStore } from '../store/useSignInPromptStore';
 import type { Palette } from '../theme/palettes';
 import { useThemedStyles } from '../theme/useTheme';
+import { radius, spacing, typography, weights } from '@/theme/token';
 
 // Themed replacement for Alert.alert. Render it once, near the app root.
 export const SignInPrompt = () => {
@@ -58,18 +59,18 @@ const createStyles = (colors: Palette, isDark: boolean) =>
             alignItems: 'center',
             justifyContent: 'center',
             backgroundColor: colors.overlay,
-            padding: 24,
+            padding: spacing.xxl,
         },
         card: {
             width: '100%',
             maxWidth: 340,
             backgroundColor: colors.surface,
-            borderRadius: 20,
+            borderRadius: radius.xl,
             borderWidth: 1,
             borderColor: colors.border,
-            padding: 24,
+            padding: spacing.xxl,
             alignItems: 'center',
-            gap: 10,
+            gap: spacing.md,
             elevation: isDark ? 0 : 8,
             shadowColor: colors.shadow,
             shadowOpacity: isDark ? 0 : 0.2,
@@ -79,44 +80,43 @@ const createStyles = (colors: Palette, isDark: boolean) =>
         iconCircle: {
             width: 56,
             height: 56,
-            borderRadius: 28,
+            borderRadius: radius.pill,
             backgroundColor: colors.surfaceAlt,
             alignItems: 'center',
             justifyContent: 'center',
-            marginBottom: 4,
+            marginBottom: spacing.xs,
         },
         title: {
-            fontSize: 20,
-            fontWeight: 'bold',
+            ...typography.heading,
             color: colors.text,
         },
         message: {
-            fontSize: 15,
+            ...typography.body,
             color: colors.textMuted,
             textAlign: 'center',
-            marginBottom: 8,
+            marginBottom: spacing.sm,
         },
         primaryButton: {
             alignSelf: 'stretch',
             backgroundColor: colors.primary,
-            borderRadius: 12,
-            paddingVertical: 13,
+            borderRadius: radius.md,
+            paddingVertical: spacing.md,
             alignItems: 'center',
         },
         primaryText: {
             color: colors.onPrimary,
-            fontWeight: '600',
-            fontSize: 16,
+            ...typography.body,
+            fontWeight: weights.semibold,
         },
         secondaryButton: {
             alignSelf: 'stretch',
-            borderRadius: 12,
-            paddingVertical: 11,
+            borderRadius: radius.md,
+            paddingVertical: spacing.md,
             alignItems: 'center',
         },
         secondaryText: {
             color: colors.textMuted,
-            fontWeight: '600',
-            fontSize: 15,
+            ...typography.body,
+            fontWeight: weights.semibold,
         },
     });

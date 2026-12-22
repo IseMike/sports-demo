@@ -1,6 +1,7 @@
 import { StyleSheet, Text, View } from 'react-native';
 
 import { getTextColor } from '../theme/color';
+import { weights } from '@/theme/token';
 
 // A colored circle with the person's initials, e.g. "Marcus Reyes" -> "MR"
 const Avatar = ({ name, color, size = 48 }: { name: string; color: string; size?: number }) => {
@@ -32,7 +33,7 @@ const styles = StyleSheet.create({
         justifyContent: 'center',
     },
     initials: {
-        fontWeight: '700',
+        fontWeight: weights.bold,
     },
 });
 

@@ -5,6 +5,7 @@ import type { User } from '../data';
 import type { Palette } from '../theme/palettes';
 import { useThemedStyles } from '../theme/useTheme';
 import { Avatar } from './Avatar';
+import { radius, spacing, typography, weights } from '@/theme/token';
 
 interface Props {
     user: User | null; // null = closed
@@ -87,18 +88,18 @@ const createStyles = (colors: Palette, isDark: boolean) =>
             alignItems: 'center',
             justifyContent: 'center',
             backgroundColor: colors.overlay,
-            padding: 24,
+            padding: spacing.xxl,
         },
         card: {
             width: '100%',
             maxWidth: 360,
             backgroundColor: colors.surface,
-            borderRadius: 20,
+            borderRadius: radius.xl,
             borderWidth: 1,
             borderColor: colors.border,
-            padding: 24,
+            padding: spacing.xxl,
             alignItems: 'center',
-            gap: 6,
+            gap: spacing.sm,
             elevation: isDark ? 0 : 8,
             shadowColor: colors.shadow,
             shadowOpacity: isDark ? 0 : 0.2,
@@ -107,62 +108,61 @@ const createStyles = (colors: Palette, isDark: boolean) =>
         },
         close: {
             position: 'absolute',
-            top: 14,
-            right: 14,
+            top: spacing.lg,
+            right: spacing.lg,
         },
         nameRow: {
             flexDirection: 'row',
             alignItems: 'center',
-            gap: 6,
-            marginTop: 6,
+            gap: spacing.sm,
+            marginTop: spacing.sm,
         },
         name: {
-            fontSize: 20,
-            fontWeight: 'bold',
+            ...typography.heading,
             color: colors.text,
         },
         caption: {
-            fontSize: 14,
+            ...typography.bodySmall,
             color: colors.textMuted,
         },
         rankChip: {
             backgroundColor: colors.surfaceAlt,
-            borderRadius: 999,
-            paddingVertical: 4,
-            paddingHorizontal: 12,
-            marginVertical: 4,
+            borderRadius: radius.pill,
+            paddingVertical: spacing.xs,
+            paddingHorizontal: spacing.md,
+            marginVertical: spacing.xs,
         },
         rankText: {
             color: colors.accent,
-            fontWeight: '700',
-            fontSize: 13,
+            ...typography.label,
+            fontWeight: weights.bold,
         },
         bio: {
-            fontSize: 14,
+            ...typography.bodySmall,
             color: colors.text,
             textAlign: 'center',
-            marginBottom: 8,
+            marginBottom: spacing.sm,
         },
         grid: {
             flexDirection: 'row',
             flexWrap: 'wrap',
             alignSelf: 'stretch',
             backgroundColor: colors.surfaceAlt,
-            borderRadius: 12,
-            paddingVertical: 8,
+            borderRadius: radius.md,
+            paddingVertical: spacing.sm,
         },
         stat: {
             width: '25%',
             alignItems: 'center',
-            paddingVertical: 8,
+            paddingVertical: spacing.sm,
         },
         statValue: {
-            fontSize: 16,
-            fontWeight: '700',
+            ...typography.body,
+            fontWeight: weights.bold,
             color: colors.text,
         },
         statLabel: {
-            fontSize: 11,
+            ...typography.caption,
             color: colors.textMuted,
             textAlign: 'center',
         },

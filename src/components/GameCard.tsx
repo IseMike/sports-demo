@@ -2,6 +2,7 @@ import { StyleSheet, Text, View } from 'react-native';
 import type { Game } from '../data';
 import { useTeam } from '../hooks/useTeam';
 import { useTheme } from '../theme/useTheme';
+import { fontSizes, radius, spacing, typography, weights } from '@/theme/token';
 
 const FALLBACK_COLOR = '#cccccc';
 const SKEW = '-15deg';  
@@ -106,9 +107,9 @@ const GameCard = ({ gameVersus }: { gameVersus: Game }) => {
 
 const styles = StyleSheet.create({
     shadow: {
-        marginVertical: 20,
-        marginHorizontal: 5,
-        borderRadius: 10,
+        marginVertical: spacing.xl,
+        marginHorizontal: spacing.xs,
+        borderRadius: radius.md,
         backgroundColor: '#ffffff',
         elevation: 5,
         shadowColor: '#000000',
@@ -119,7 +120,7 @@ const styles = StyleSheet.create({
     card: {
         flexDirection: 'row',
         minHeight: 80,
-        borderRadius: 10,
+        borderRadius: radius.md,
         overflow: 'hidden',
     },
     awayPanel: {
@@ -144,19 +145,19 @@ const styles = StyleSheet.create({
         flex: 1,
         alignItems: 'center',
         justifyContent: 'center',
-        paddingVertical: 10,
+        paddingVertical: spacing.md,
     },
     homeHalf: {
-        paddingLeft: 12,
+        paddingLeft: spacing.md,
         paddingRight: BADGE_SIZE / 2 + 8,
     },
     awayHalf: {
-        paddingRight: 12,
+        paddingRight: spacing.md,
         paddingLeft: BADGE_SIZE / 2 + 8,
     },
     teamName: {
-        fontSize: 16,
-        fontWeight: 'bold',
+        ...typography.body,
+        fontWeight: weights.bold,
         textAlign: 'center',
     },
     badge: {
@@ -187,8 +188,8 @@ const styles = StyleSheet.create({
     },
     badgeText: {
         color: '#ffffff',
-        fontSize: 11,
-        fontWeight: '800',
+        fontSize: fontSizes.xxs,
+        fontWeight: weights.heavy,
     },
 });
 

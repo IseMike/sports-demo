@@ -16,6 +16,7 @@ import { useUser } from '../hooks/useUser';
 import type { Palette } from '../theme/palettes';
 import { useThemedStyles } from '../theme/useTheme';
 import { Avatar } from './Avatar';
+import { radius, spacing, typography, weights } from '@/theme/token';
 
 const CommentModal = ({ post, onClose }: { post: Post; onClose: () => void }) => {
     const { styles, colors } = useThemedStyles(createStyles);
@@ -178,76 +179,75 @@ const createStyles = (colors: Palette) =>
             // flexShrink lets the list scroll inside the sheet's max height
             flexShrink: 1,
             backgroundColor: colors.surface,
-            padding: 16,
-            gap: 12,
+            padding: spacing.lg,
+            gap: spacing.md,
         },
         loading: {
             alignItems: 'center',
-            gap: 8,
-            paddingVertical: 12,
+            gap: spacing.sm,
+            paddingVertical: spacing.md,
         },
         message: {
             color: colors.textMuted,
-            fontSize: 14,
+            ...typography.bodySmall,
             textAlign: 'center',
         },
         link: {
             color: colors.primary,
-            fontWeight: '600',
-            fontSize: 13,
+            ...typography.label,
         },
         thread: {
-            marginBottom: 8,
+            marginBottom: spacing.sm,
         },
         reply: {
-            marginLeft: 24,
+            marginLeft: spacing.xxl,
         },
         commentContainer: {
-            marginBottom: 6,
-            padding: 10,
-            gap: 6,
+            marginBottom: spacing.sm,
+            padding: spacing.md,
+            gap: spacing.sm,
             borderWidth: 1,
             borderColor: colors.border,
-            borderRadius: 8,
+            borderRadius: radius.sm,
             backgroundColor: colors.surfaceAlt,
         },
         commentHeader: {
             flexDirection: 'row',
             alignItems: 'center',
-            gap: 8,
+            gap: spacing.sm,
         },
         postAuthor: {
-            fontSize: 14,
-            fontWeight: 'bold',
+            ...typography.bodySmall,
+            fontWeight: weights.bold,
             color: colors.primary,
         },
         content: {
-            fontSize: 15,
+            ...typography.body,
             color: colors.text,
         },
         composer: {
-            gap: 8,
+            gap: spacing.sm,
             borderTopWidth: 1,
             borderTopColor: colors.border,
-            paddingTop: 12,
+            paddingTop: spacing.md,
         },
         replyChip: {
             flexDirection: 'row',
             alignItems: 'center',
             justifyContent: 'space-between',
             backgroundColor: colors.surfaceAlt,
-            borderRadius: 8,
-            paddingVertical: 6,
-            paddingHorizontal: 10,
+            borderRadius: radius.sm,
+            paddingVertical: spacing.sm,
+            paddingHorizontal: spacing.md,
         },
         replyChipText: {
             color: colors.textMuted,
-            fontSize: 13,
+            ...typography.bodySmall,
         },
         inputRow: {
             flexDirection: 'row',
             alignItems: 'center',
-            gap: 8,
+            gap: spacing.sm,
         },
         input: {
             flex: 1,
@@ -255,16 +255,16 @@ const createStyles = (colors: Palette) =>
             borderColor: colors.border,
             backgroundColor: colors.surfaceAlt,
             color: colors.text,
-            borderRadius: 10,
-            paddingVertical: 10,
-            paddingHorizontal: 12,
-            fontSize: 15,
+            borderRadius: radius.md,
+            paddingVertical: spacing.md,
+            paddingHorizontal: spacing.md,
+            ...typography.body,
         },
         sendButton: {
             backgroundColor: colors.primary,
-            borderRadius: 10,
-            paddingVertical: 11,
-            paddingHorizontal: 16,
+            borderRadius: radius.md,
+            paddingVertical: spacing.md,
+            paddingHorizontal: spacing.lg,
             alignItems: 'center',
             justifyContent: 'center',
             minWidth: 64,
@@ -274,18 +274,18 @@ const createStyles = (colors: Palette) =>
         },
         sendText: {
             color: colors.onPrimary,
-            fontWeight: '600',
+            fontWeight: weights.semibold,
         },
         errorText: {
             color: colors.danger,
-            fontSize: 13,
+            ...typography.bodySmall,
         },
         guestBanner: {
             alignItems: 'center',
-            gap: 10,
+            gap: spacing.md,
             borderTopWidth: 1,
             borderTopColor: colors.border,
-            paddingTop: 12,
+            paddingTop: spacing.md,
         },
     });
 

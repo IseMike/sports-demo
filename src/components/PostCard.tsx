@@ -20,6 +20,7 @@ import { useThemedStyles } from '../theme/useTheme';
 import { Avatar } from './Avatar';
 import { CommentModal } from './CommentModal';
 import { GameCard } from './GameCard';
+import { radius, spacing, typography, weights } from '@/theme/token';
 
 const PostCard = ({ post }: { post: Post }) => {
     const { styles, colors } = useThemedStyles(createStyles);
@@ -112,10 +113,10 @@ const createStyles = (colors: Palette, isDark: boolean) =>
     StyleSheet.create({
         card: {
             backgroundColor: colors.surface,
-            borderRadius: 14,
-            padding: 20,
-            marginVertical: 20,
-            marginHorizontal: 5,
+            borderRadius: radius.lg,
+            padding: spacing.xl,
+            marginVertical: spacing.xl,
+            marginHorizontal: spacing.xs,
             borderWidth: 1,
             borderColor: colors.border,
             // Shadows disappear on dark backgrounds, so dark mode relies on the
@@ -129,43 +130,42 @@ const createStyles = (colors: Palette, isDark: boolean) =>
         header: {
             flexDirection: 'row',
             alignItems: 'center',
-            gap: 10,
-            marginBottom: 5,
+            gap: spacing.md,
+            marginBottom: spacing.xs,
             borderBottomWidth: 1,
             borderBottomColor: colors.border,
-            paddingBottom: 8,
+            paddingBottom: spacing.sm,
         },
         title: {
-            fontSize: 18,
-            fontWeight: 'bold',
+            ...typography.subheading,
             color: colors.text,
         },
         content: {
-            fontSize: 16,
-            marginTop: 10,
+            ...typography.body,
+            marginTop: spacing.md,
             color: colors.text,
         },
         bar: {
             flexDirection: 'row',
             justifyContent: 'space-between',
-            marginTop: 10,
+            marginTop: spacing.md,
             borderWidth: 1,
             borderColor: colors.border,
             backgroundColor: colors.surfaceAlt,
-            borderRadius: 8,
-            padding: 10,
+            borderRadius: radius.sm,
+            padding: spacing.md,
         },
         barItem: {
             flexDirection: 'row',
             alignItems: 'center',
-            gap: 10,
+            gap: spacing.md,
         },
         count: {
             color: colors.textMuted,
         },
         countLiked: {
             color: colors.primary,
-            fontWeight: '600',
+            fontWeight: weights.semibold,
         },
         overlay: {
             flex: 1,
@@ -177,7 +177,7 @@ const createStyles = (colors: Palette, isDark: boolean) =>
             width: '90%',
             maxHeight: '80%',
             backgroundColor: colors.surface,
-            borderRadius: 16,
+            borderRadius: radius.lg,
             overflow: 'hidden',
         },
     });
