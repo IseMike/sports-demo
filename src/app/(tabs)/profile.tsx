@@ -1,11 +1,13 @@
 import { ActivityIndicator, Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
 
-import { Avatar } from '../components/Avatar';
-import { ThemeToggle } from '../components/ThemeToggle';
-import { useAuth } from '../hooks/useAuth';
-import { DEMO_USER_ID } from '../store/useAuthStore';
-import type { Palette } from '../theme/palettes';
-import { useThemedStyles } from '../theme/useTheme';
+import { Avatar } from '@/components/Avatar';
+import { ThemeToggle } from '@/components/ThemeToggle';
+import { useAuth } from '@/hooks/useAuth';
+import { DEMO_USER_ID } from '@/store/useAuthStore';
+import type { Palette } from '@/theme/palettes';
+import { useThemedStyles } from '@/theme/useTheme';
+import { router } from 'expo-router';
+import { radius, spacing, typography, weights } from '@/theme/token';
 
 export default function Profile() {
     const { styles, colors } = useThemedStyles(createStyles);
@@ -63,6 +65,14 @@ export default function Profile() {
                     </View>
 
                     <Pressable
+                        style={styles.primaryButton}
+                        onPress={() => router.push('/stats')}
+                        accessibilityRole="button"
+                    >
+                        <Text style={styles.primaryButtonText}>More Data</Text>
+                    </Pressable>
+
+                    <Pressable
                         style={styles.outlineButton}
                         onPress={signOut}
                         accessibilityRole="button"
@@ -92,39 +102,37 @@ function Stat({ label, value }: { label: string; value: string | number }) {
 const createStyles = (colors: Palette) =>
     StyleSheet.create({
         container: {
-            padding: 20,
-            gap: 12,
+            padding: spacing.xl,
+            gap: spacing.md,
         },
         sectionTitle: {
-            fontSize: 24,
-            fontWeight: '700',
+            ...typography.title,
             color: colors.text,
         },
         card: {
             backgroundColor: colors.surface,
             borderWidth: 1,
             borderColor: colors.border,
-            borderRadius: 14,
-            padding: 16,
-            gap: 12,
+            borderRadius: radius.lg,
+            padding: spacing.lg,
+            gap: spacing.md,
         },
         cardTitle: {
-            fontSize: 18,
-            fontWeight: '700',
+            ...typography.subheading,
             color: colors.text,
         },
         caption: {
-            fontSize: 14,
+            ...typography.bodySmall,
             color: colors.textMuted,
         },
         bio: {
-            fontSize: 15,
+            ...typography.body,
             color: colors.text,
         },
         userRow: {
             flexDirection: 'row',
             alignItems: 'center',
-            gap: 12,
+            gap: spacing.md,
         },
         userInfo: {
             flex: 1,
@@ -132,43 +140,42 @@ const createStyles = (colors: Palette) =>
         statsRow: {
             flexDirection: 'row',
             backgroundColor: colors.surfaceAlt,
-            borderRadius: 10,
-            paddingVertical: 12,
+            borderRadius: radius.md,
+            paddingVertical: spacing.md,
         },
         stat: {
             flex: 1,
             alignItems: 'center',
         },
         statValue: {
-            fontSize: 18,
-            fontWeight: '700',
+            ...typography.subheading,
             color: colors.text,
         },
         statLabel: {
-            fontSize: 12,
+            ...typography.caption,
             color: colors.textMuted,
         },
         primaryButton: {
             backgroundColor: colors.primary,
-            borderRadius: 10,
-            paddingVertical: 12,
+            borderRadius: radius.md,
+            paddingVertical: spacing.md,
             alignItems: 'center',
         },
         primaryButtonText: {
             color: colors.onPrimary,
-            fontWeight: '600',
-            fontSize: 16,
+            ...typography.body,
+            fontWeight: weights.semibold,
         },
         outlineButton: {
             borderWidth: 1,
             borderColor: colors.danger,
-            borderRadius: 10,
-            paddingVertical: 12,
+            borderRadius: radius.md,
+            paddingVertical: spacing.md,
             alignItems: 'center',
         },
         outlineButtonText: {
             color: colors.danger,
-            fontWeight: '600',
-            fontSize: 16,
+            ...typography.body,
+            fontWeight: weights.semibold,
         },
     });

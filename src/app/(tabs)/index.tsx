@@ -1,12 +1,13 @@
 import { ActivityIndicator, FlatList, Pressable, StyleSheet, Text, View } from 'react-native';
 
-import { PostCard } from '../components/PostCard';
-import { useGames } from '../hooks/useGame';
-import { usePosts } from '../hooks/usePosts';
-import { useTeams } from '../hooks/useTeam';
-import { useUsers } from '../hooks/useUser';
-import type { Palette } from '../theme/palettes';
-import { useThemedStyles } from '../theme/useTheme';
+import { PostCard } from '@/components/PostCard';
+import { useGames } from '@/hooks/useGame';
+import { usePosts } from '@/hooks/usePosts';
+import { useTeams } from '@/hooks/useTeam';
+import { useUsers } from '@/hooks/useUser';
+import type { Palette } from '@/theme/palettes';
+import { useThemedStyles } from '@/theme/useTheme';
+import { radius, spacing, typography, weights } from '@/theme/token';
 
 export default function Posts() {
     const { styles, colors } = useThemedStyles(createStyles);
@@ -58,30 +59,30 @@ const createStyles = (colors: Palette) =>
     StyleSheet.create({
         container: {
             flex: 1,
-            paddingTop: 20,
-            paddingHorizontal: 16,
+            paddingTop: spacing.xl,
+            paddingHorizontal: spacing.lg,
         },
         center: {
             flex: 1,
             alignItems: 'center',
             justifyContent: 'center',
-            gap: 12,
+            gap: spacing.md,
         },
         message: {
-            fontSize: 16,
+            ...typography.body,
             color: colors.text,
         },
         retry: {
             backgroundColor: colors.primary,
-            borderRadius: 10,
-            paddingVertical: 10,
-            paddingHorizontal: 20,
+            borderRadius: radius.md,
+            paddingVertical: spacing.md,
+            paddingHorizontal: spacing.xl,
         },
         retryText: {
             color: colors.onPrimary,
-            fontWeight: '600',
+            fontWeight: weights.semibold,
         },
         row: {
-            paddingVertical: 8,
+            paddingVertical: spacing.sm,
         },
     });

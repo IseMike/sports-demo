@@ -1,25 +1,24 @@
-import FontAwesome from '@expo/vector-icons/FontAwesome';
-import Ionicons from '@expo/vector-icons/Ionicons';
-import MaterialCommunityIcons from '@expo/vector-icons/MaterialCommunityIcons';
 // Expo Router bundles its own React Navigation, so the theme pieces must come
 // from 'expo-router' (not '@react-navigation/native') or the theme is ignored.
-import { DarkTheme, DefaultTheme, Tabs, ThemeProvider } from 'expo-router';
+import { DarkTheme, DefaultTheme, Stack, ThemeProvider } from 'expo-router';
 import * as SplashScreen from 'expo-splash-screen';
+import * as SystemUI from 'expo-system-ui';
 import { StatusBar } from 'expo-status-bar';
 import { useEffect } from 'react';
 
 import { queryClient } from '@/api/queryClient';
 import { QueryClientProvider } from '@tanstack/react-query';
-import { SignInPrompt } from '../components/SignInPrompt';
-import { useAuthStore } from '../store/useAuthStore';
-import { useThemeStore } from '../store/useThemeStore';
-import { useTheme } from '../theme/useTheme';
+import { SignInPrompt } from '@/components/SignInPrompt';
+import { useAuthStore } from '@/store/useAuthStore';
+import { useThemeStore } from '@/store/useThemeStore';
+import { weights } from '@/theme/token';
+import { useTheme } from '@/theme/useTheme';
 
 // Keep the splash screen up until the saved theme AND the saved login are
 // loaded, so the app never flashes the wrong mode or the wrong user on startup.
 SplashScreen.preventAutoHideAsync().catch(() => {});
 
-export default function TabLayout() {
+export default function RootLayout() {
   const { colors, isDark } = useTheme();
   const themeHydrated = useThemeStore((s) => s.hydrated);
   const authHydrated = useAuthStore((s) => s.hydrated);
@@ -30,6 +29,13 @@ export default function TabLayout() {
       SplashScreen.hideAsync().catch(() => {});
     }
   }, [hydrated]);
+
+  // The root view sits behind every screen and is white by default, so it
+  // flashes through while a screen slides in or out. Paint it the theme's
+  // background, and repaint it whenever light/dark mode changes.
+  useEffect(() => {
+    SystemUI.setBackgroundColorAsync(colors.background).catch(() => {});
+  }, [colors.background]);
 
   if (!hydrated) {
     return null;
@@ -55,49 +61,16 @@ export default function TabLayout() {
     <QueryClientProvider client={queryClient}>
       <ThemeProvider value={navTheme}>
         <StatusBar style="auto" />
-        <Tabs
+        <Stack
           screenOptions={{
-            tabBarActiveTintColor: colors.primary,
-            tabBarInactiveTintColor: colors.textMuted,
-            headerTitleStyle: { fontWeight: '700' },
+            headerTitleStyle: { fontWeight: weights.bold },
+            // Give every screen an opaque themed background during transitions.
+            contentStyle: { backgroundColor: colors.background },
           }}
         >
-          <Tabs.Screen
-            name="index"
-            options={{
-              title: 'Home',
-              tabBarIcon: ({ color }) => <FontAwesome size={28} name="home" color={color} />,
-            }}
-          />
-          <Tabs.Screen
-            name="scores"
-            options={{
-              title: 'Scores',
-              tabBarIcon: ({ color }) => <MaterialCommunityIcons size={28} name="scoreboard-outline" color={color} />,
-            }}
-          />
-          <Tabs.Screen
-            name="picks"
-            options={{
-              title: 'Picks',
-              tabBarIcon: ({ color }) => <FontAwesome size={28} name="money" color={color} />,
-            }}
-          />
-          <Tabs.Screen
-            name="leaderboard"
-            options={{
-              title: 'Leaderboard',
-              tabBarIcon: ({ color }) => <Ionicons size={28} name="podium-outline" color={color} />,
-            }}
-          />
-          <Tabs.Screen
-            name="profile"
-            options={{
-              title: 'Profile',
-              tabBarIcon: ({ color }) => <Ionicons size={28} name="person-outline" color={color} />,
-            }}
-          />
-        </Tabs>
+          <Stack.Screen name="(tabs)" options={{ headerShown: false }} />
+          <Stack.Screen name="stats" options={{ title: 'Stats' }} />
+        </Stack>
         <SignInPrompt />
       </ThemeProvider>
     </QueryClientProvider>

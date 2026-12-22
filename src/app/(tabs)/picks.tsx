@@ -1,8 +1,9 @@
 import { StyleSheet, Text, View } from 'react-native';
 
-import { posts } from '../data';
-import type { Palette } from '../theme/palettes';
-import { useThemedStyles } from '../theme/useTheme';
+import { posts } from '@/data';
+import type { Palette } from '@/theme/palettes';
+import { useThemedStyles } from '@/theme/useTheme';
+import { spacing, typography } from '@/theme/token';
 
 export default function Index() {
 	const { styles } = useThemedStyles(createStyles);
@@ -23,11 +24,10 @@ const createStyles = (colors: Palette) =>
 			flex: 1,
 			alignItems: 'center',
 			justifyContent: 'center',
-			gap: 6,
+			gap: spacing.sm,
 		},
 		title: {
-			fontSize: 24,
-			fontWeight: '700',
+			...typography.title,
 			color: colors.text,
 		},
 		count: {

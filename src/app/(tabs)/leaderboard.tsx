@@ -1,11 +1,12 @@
 import { useRef, useState } from 'react';
 import { ActivityIndicator, FlatList, Pressable, StyleSheet, Text, View } from 'react-native';
 
-import { UserStatsModal } from '../components/UserStatsModal';
-import type { User } from '../data';
-import { useUsers } from '../hooks/useUser';
-import type { Palette } from '../theme/palettes';
-import { useThemedStyles } from '../theme/useTheme';
+import { UserStatsModal } from '@/components/UserStatsModal';
+import type { User } from '@/data';
+import { useUsers } from '@/hooks/useUser';
+import type { Palette } from '@/theme/palettes';
+import { useThemedStyles } from '@/theme/useTheme';
+import { radius, spacing, typography, weights } from '@/theme/token';
 
 const accuracyOf = (user: User) =>
     user.stats.picksMade > 0 ? user.stats.picksCorrect / user.stats.picksMade : 0;
@@ -133,25 +134,25 @@ const createStyles = (colors: Palette) =>
     StyleSheet.create({
         container: {
             flex: 1,
-            paddingTop: 20,
-            paddingHorizontal: 16,
+            paddingTop: spacing.xl,
+            paddingHorizontal: spacing.lg,
         },
         center: {
             flex: 1,
             alignItems: 'center',
             justifyContent: 'center',
-            gap: 12,
+            gap: spacing.md,
         },
         tabs: {
             flexDirection: 'row',
-            gap: 8,
-            marginBottom: 12,
+            gap: spacing.sm,
+            marginBottom: spacing.md,
         },
         tab: {
             flex: 1,
             alignItems: 'center',
-            paddingVertical: 8,
-            borderRadius: 999,
+            paddingVertical: spacing.sm,
+            borderRadius: radius.pill,
             borderWidth: 1,
             borderColor: colors.border,
             backgroundColor: colors.surface,
@@ -161,40 +162,38 @@ const createStyles = (colors: Palette) =>
             borderColor: colors.primary,
         },
         tabText: {
-            fontSize: 13,
-            fontWeight: '600',
+            ...typography.label,
             color: colors.textMuted,
         },
         tabTextActive: {
             color: colors.onPrimary,
         },
         note: {
-            fontSize: 12,
+            ...typography.caption,
             color: colors.textMuted,
-            marginBottom: 8,
+            marginBottom: spacing.sm,
         },
         title: {
-            fontSize: 24,
-            fontWeight: '700',
-            marginBottom: 12,
+            ...typography.title,
+            marginBottom: spacing.md,
             color: colors.text,
         },
         row: {
             flexDirection: 'row',
             alignItems: 'center',
-            gap: 12,
+            gap: spacing.md,
             backgroundColor: colors.surface,
             borderWidth: 1,
             borderColor: colors.border,
-            borderRadius: 10,
-            paddingVertical: 12,
-            paddingHorizontal: 14,
-            marginBottom: 8,
+            borderRadius: radius.md,
+            paddingVertical: spacing.md,
+            paddingHorizontal: spacing.lg,
+            marginBottom: spacing.sm,
         },
         rank: {
             width: 28,
-            fontSize: 16,
-            fontWeight: '700',
+            ...typography.body,
+            fontWeight: weights.bold,
             color: colors.textMuted,
         },
         rankTop: {
@@ -202,12 +201,12 @@ const createStyles = (colors: Palette) =>
         },
         name: {
             flex: 1,
-            fontSize: 16,
+            ...typography.body,
             color: colors.text,
         },
         value: {
-            fontSize: 14,
-            fontWeight: '600',
+            ...typography.bodySmall,
+            fontWeight: weights.semibold,
             color: colors.textMuted,
         },
     });
